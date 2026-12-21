@@ -29,7 +29,7 @@ export const experiences = [
 export type Project = {
   id: string; title: string; description: LocalText; image?: string;
   url?: string; stack: string[]; status: "live" | "preview" | "placeholder";
-  category: "personal" | "platform" | "ai";
+  category: "personal" | "platform" | "ai" | "data";
 };
 
 // Publish a slot by setting status: "live" and filling title, description,

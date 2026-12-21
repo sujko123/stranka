@@ -25,7 +25,7 @@ export function AboutSection() {
   const c = useCopy();
   const [view, setView] = useState<"readme" | "json">("readme");
   return <section id="about" className="dev-section">
-    <SectionHeading label="README.md" title={c("Človek za", "The person behind")} accent={c("kódom.", "the code.")} />
+    <SectionHeading label="README.md" title={c("O", "About")} accent={c("mne.", "me.")} />
     <Reveal className="about-grid">
       <article className="dev-panel about-main">
         <div className="file-tabs" aria-label={c("Zobrazenie profilu", "Profile view")}>
@@ -105,7 +105,7 @@ export function CareerSection() {
   const { language } = useTranslate();
   const [open, setOpen] = useState<string | null>("slates");
   return <section id="experience" className="dev-section">
-    <SectionHeading label="git log --experience" title={c("Každá skúsenosť.", "Every experience.")} accent={c("Nový commit.", "A new commit.")} />
+    <SectionHeading label="experience" title={c("Pracovné", "Work")} accent={c("skúsenosti.", "experience.")} />
     <div className="career-meta"><span><GitBranch size={15} /> main</span><span>{c("4 pracovné skúsenosti", "4 work experiences")}</span><span className="text-secondary">HEAD → 2026</span></div>
     <div className="career-list">{experiences.map((item, i) => <Reveal key={item.id} className="career-item">
       <span className={"commit-dot " + (item.active ? "active" : "")} aria-hidden="true" />
@@ -129,9 +129,16 @@ export function JourneySection() {
   const c = useCopy();
   const [tab, setTab] = useState(0);
   return <section id="timeline" className="dev-section">
-    <SectionHeading label="Viac o mne" title={c("Stále sa", "Always")} accent={c("posúvam.", "learning.")} />
-    <div className="journey-tabs">{[c("Vzdelanie", "Education"), c("Život", "Life"), c("Záľuby", "Hobbies")].map((label, i) => <button key={i} aria-pressed={tab === i} onClick={() => setTab(i)} className={tab === i ? "selected" : ""}>{label}</button>)}</div>
+    <SectionHeading label="about" title={c("Viac", "More")} accent={c("o mne.", "about me.")} />
+    <div className="journey-tabs">{[c("Vzdelanie", "Education"), c("Život", "Life"), c("Záľuby", "Hobbies"), "Skills"].map((label, i) => <button key={i} aria-pressed={tab === i} onClick={() => setTab(i)} className={tab === i ? "selected" : ""}>{label}</button>)}</div>
     <Reveal className="dev-panel journey-panel">
+      {tab === 3 && <div className="journey-story"><Code2 className="text-primary" size={32} /><h3>Skills</h3><div className="grid gap-5 mt-5">{[
+        [c("Programovanie a web", "Programming & web"), ["TypeScript", "JavaScript", "Python", "React", "Next.js", "Node.js", "NestJS", "Fastify"]],
+        [c("Dáta a databázy", "Data & databases"), ["SQL", "PostgreSQL", "Prisma", "Drizzle", "Power BI", "Excel", "VBA"]],
+        [c("Nástroje a testovanie", "Tools & testing"), ["Git", "GitHub Actions", "Docker", "Linux", "Vitest", "Playwright", "Figma"]],
+        [c("AI a integrácie", "AI & integrations"), ["MCP", "Claude Code", "Codex", "API", "Webhooks"]],
+        [c("Jazyky", "Languages"), [c("Slovenčina — materinský jazyk", "Slovak — native"), c("Angličtina — C1", "English — C1"), c("Čeština — plynule", "Czech — fluent")]],
+      ].map(([label, items]) => <div key={label as string}><span className="small-mono text-primary">{label}</span><div className="tech-tags mt-2">{(items as string[]).map(item => <span key={item}>{item}</span>)}</div></div>)}</div></div>}
       {tab === 0 && <div className="education-list"><article><GraduationCap /><div><span className="small-mono text-primary">2026 — {c("súčasnosť", "present")}</span><h3>VŠE · Business Informatics</h3><span className="education-sub">{c("Vysoká škola ekonomická v Prahe · Ing.", "Prague University of Economics and Business · Master's degree")}</span><p>{c("Magisterské štúdium zamerané na prepájanie IT a biznisových potrieb. Nadväzuje na témy bakalárskeho štúdia z oblasti informačných systémov, dát a riadenia IT projektov.", "A master's programme focused on connecting IT with business needs. It builds on my bachelor's studies in information systems, data and IT project management.")}</p></div></article><article><GraduationCap /><div><span className="small-mono">2023 — 2026</span><h3>VUT · {c("Manažérska informatika", "Managerial Informatics")}</h3><span className="education-sub">{c("Fakulta podnikateľská, Brno · Bc.", "Faculty of Business and Management, Brno · Bc.")}</span><p>{c("Analýza a návrh informačných systémov, UML a ER diagramy, relačné databázy a SQL, dátové modelovanie, dátové sklady, OLAP, Power BI, Excel, VBA, analýza podnikových procesov a projektový manažment.", "Information systems analysis and design, UML and ER diagrams, relational databases and SQL, data modelling, data warehouses, OLAP, Power BI, Excel, VBA, business process analysis and project management.")}</p></div></article><article><GraduationCap /><div><span className="small-mono">2016 — 2022</span><h3>C. S. Lewis</h3><span className="education-sub">{c("Anglické gymnázium, Bratislava", "English grammar school, Bratislava")}</span><p>{c("Maturita z anglického jazyka na úrovni C1.", "English graduation exam at C1 level.")}</p></div></article></div>}
       {tab === 1 && <div className="journey-story"><Code2 className="text-primary" size={32} /><h3>{c("Od bazéna ku kódu", "From pool to code")}</h3><p>{c("Veľkú časť môjho detstva tvorilo plávanie. Postupne sa z neho stal vrcholový šport a päť rokov som bol súčasťou slovenskej reprezentácie. Naučilo ma disciplíne, vytrvalosti a tomu, že dobré výsledky neprichádzajú zo dňa na deň. Aj keď už dnes netrávim väčšinu času v bazéne, tento prístup si prenášam do všetkého, čo robím.\n\nK technológiám som sa dostal ešte na strednej škole cez súťaže v Pythone. Neskôr som vytvoril web pre rodinný projekt, pri ktorom som objavil JavaScript a svet webového vývoja. Z jedného projektu sa postupne stala freelance práca a dnes mám za sebou viac ako 30 webových stránok a aplikácií pre klientov aj vlastné nápady.\n\nBaví ma prepájať technickú a biznisovú stránku projektu. Nejde mi iba o to, aby web dobre vyzeral. Chcem rozumieť tomu, komu má slúžiť, aký problém rieši a akú hodnotu má priniesť. Neustále sa posúvam v Reacte, TypeScripte, Next.js a backende, pričom nové veci si najradšej overujem priamo v praxi.", "Swimming was a big part of my childhood.")}</p><div className="journey-path"><span>Python</span><span>→</span><span>Frontend</span><span>→</span><span className="text-secondary">Full-stack</span></div></div>}
       {tab === 2 && <div className="journey-story"><Trophy className="text-secondary" size={32} /><h3>{c("Čo robím, keď neprogramujem?", "What do I do when I'm not programming?")}</h3><p>{c("Vo voľnom čase rád cvičím, pozriem si dobrý film, zahrám si šach na chess.com alebo sa venujem investovaniu a financiám. A keď sa vrátim k obrazovke, často je to kvôli novému UI/UX nápadu vo Figme.", "In my free time, I enjoy working out, a good film, a game of chess on chess.com, or learning about investing and finance. When I return to the screen, it's often to explore a new UI/UX idea in Figma.")}</p><div className="offline-tags"><span>♞ {c("šach", "chess")}</span><span>↗ {c("cvičenie", "fitness")}</span><span>▷ {c("filmy", "films")}</span><span>€ {c("investovanie / financie", "investing / finance")}</span><span>⌘ UI / UX</span></div><span className="small-mono text-muted-foreground">// There is no place like 127.0.0.1</span></div>}
@@ -142,7 +149,7 @@ export function JourneySection() {
 export function ContactIntro() {
   const c = useCopy();
   return <div className="contact-dev-intro">
-    <SectionHeading label="Contact" title={c("Máš nápad?", "Have an idea?")} accent={c("Poďme ho vytvoriť.", "Let's build it.")} />
+    <SectionHeading label="contact" title={c("Kontaktuj", "Contact")} accent={c("ma.", "me.")} />
     <div className="contact-code"><span className="text-primary">await</span> nextChapter<span className="text-secondary">(</span>you<span className="text-secondary">)</span>;</div>
     <p className="small-mono">{c("Nový projekt, spolupráca alebo len ahoj.", "A new project, collaboration or just hello.")}</p>
   </div>;

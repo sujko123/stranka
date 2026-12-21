@@ -9,9 +9,9 @@ export const text = (sk: string, en: string): LocalText => ({ sk, en });
 export const experiences = [
  
   { id: "freelance", company: "Freelance", role: "Full-stack developer", period: text("2023 — súčasnosť", "2023 — present"), active: true,
-    summary: text("25+ webov a aplikácií od zadania po nasadenie.", "25+ websites and apps from requirements to deployment."),
-    detail: text("Dodávam webové stránky a aplikácie pre malé firmy. Samostatne riešim rozsah projektu, UX, vývoj, testovanie, hosting aj komunikáciu s klientom. Vytvoril som aj SecretMenu — QR platformu pre reštaurácie s digitálnym menu, objednávkami pri stole, zľavami a kupónmi.", "I deliver websites and web applications for small businesses. I own scoping, UX, development, testing, hosting and client communication. I also built SecretMenu, a QR-based restaurant platform with digital menus, table orders, discounts and coupons."),
-    stack: ["TypeScript", "React", "Next.js", "Node.js", "PostgreSQL"] },
+    summary: text("Vývoj webových aplikácií, API integrácií a automatizácií od návrhu po nasadenie.", "Building web applications, API integrations and automations from design to deployment."),
+    detail: text("Navrhujem a vyvíjam weby a full-stack aplikácie v TypeScripte, Reacte a Next.js. Pracujem s backendom vo Fastify, databázou PostgreSQL a ORM Prisma, integrujem platby a e-mailové služby. V SecretMenu som vytvoril QR platformu s digitálnym menu a objednávkami pri stole. Pre ShopifyFakturacia som vyvinul prepojenie Shopify a KROS, ktoré spracúva webhooky a automatizuje tvorbu faktúr. Riešim tiež testovanie, nasadenie a komunikáciu s klientmi.", "I design and build websites and full-stack applications using TypeScript, React and Next.js. I work with Fastify backends, PostgreSQL and Prisma, and integrate payment and email services. I built SecretMenu, a QR platform with digital menus and table orders. For ShopifyFakturacia, I developed a Shopify–KROS integration that processes webhooks and automates invoice creation. I also handle testing, deployment and client communication."),
+    stack: ["TypeScript", "React", "Next.js", "Fastify", "PostgreSQL", "Prisma", "API", "Webhooks"] },
   { id: "slates", company: "Slates App", role: "Full-stack developer", period: text("02/2026 — 10/2026", "Feb 2026 — Oct 2026"), active: false,
     summary: text("Vývoj, testovanie a údržba produkčnej platformy.", "Building, testing and maintaining a production platform."),
     detail: text("Vyvíjal som nové funkcie a redizajnoval rozhranie produkčnej webovej platformy — od databázy a API až po frontend. Riešil som chyby a bezpečnostné problémy nahlásené používateľmi a QA a udržiaval kvalitu kódu pomocou unit a end-to-end testov, code review a automatizovaných CI kontrol.", "I developed features and redesigned a production web platform from the database and API to the frontend. I fixed bugs and security issues reported by users and QA, and maintained code quality with unit and end-to-end tests, code review and automated CI checks."),
@@ -28,8 +28,8 @@ export const experiences = [
 
 export type Project = {
   id: string; title: string; description: LocalText; image?: string;
-  url?: string; stack: string[]; status: "live" | "placeholder";
-  category: "personal" | "platform";
+  url?: string; stack: string[]; status: "live" | "preview" | "placeholder";
+  category: "personal" | "platform" | "ai";
 };
 
 // Publish a slot by setting status: "live" and filling title, description,

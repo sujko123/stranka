@@ -11,7 +11,7 @@ export default function HeroSection() {
       <Reveal>
         <h1>Full-stack <span>Developer<span className="hero-period">.</span></span></h1>
         <p className="hero-description">{t("hero.description")}</p>
-        <div className="hero-stack small-mono"><span>TypeScript</span><i>/</i><span>Next.js</span><i>/</i><span>NestJS</span></div>
+        <div className="hero-stack small-mono"><span>TypeScript</span><i>/</i><span>Next.js</span><i>/</i><span>AI</span></div>
         <div className="hero-metrics">
           <div><strong>2023</strong><span>{c("na freelance od", "freelancing since")}</span></div>
           <div><strong>25<span>+</span></strong><span>{c("webov a aplikácií", "websites and apps")}</span></div>

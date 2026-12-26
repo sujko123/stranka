@@ -231,14 +231,12 @@ type TranslateContextValue = {
   t: (key: TranslationKey) => string;
 };
 
-// English by default (recruiters, shared links); ?lang=sk|en overrides,
-// and visitors whose browser prefers Slovak get Slovak.
+// Always English by default; ?lang=sk (or the SK toggle) switches to Slovak.
 function detectLanguage(): Language {
   if (typeof window === "undefined") return "en";
   const param = new URLSearchParams(window.location.search).get("lang");
   if (param === "sk" || param === "en") return param;
-  const preferred = navigator.languages?.length ? navigator.languages : [navigator.language];
-  return preferred.some((lang) => lang?.toLowerCase().startsWith("sk")) ? "sk" : "en";
+  return "en";
 }
 
 const TranslateContext = createContext<TranslateContextValue | null>(null);

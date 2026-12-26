@@ -5,24 +5,43 @@ export const email = "matejsujansky@gmail.com";
 export type LocalText = { sk: string; en: string };
 export const text = (sk: string, en: string): LocalText => ({ sk, en });
 
-// Source: Matej's CV. Dates refer to employment, not first contact with coding.
-export const experiences = [
- 
-  { id: "freelance", company: "Freelance", role: "Full-stack developer", period: text("2023 — súčasnosť", "2023 — present"), active: true,
-    summary: text("Vývoj webových aplikácií, API integrácií a automatizácií od návrhu po nasadenie.", "Building web applications, API integrations and automations from design to deployment."),
-    detail: text("Navrhujem a vyvíjam weby a full-stack aplikácie v TypeScripte, Reacte a Next.js. Pracujem s backendom vo Fastify, databázou PostgreSQL a ORM Prisma, integrujem platby a e-mailové služby. V SecretMenu som vytvoril QR platformu s digitálnym menu a objednávkami pri stole. Pre ShopifyFakturacia som vyvinul prepojenie Shopify a KROS, ktoré spracúva webhooky a automatizuje tvorbu faktúr. Riešim tiež testovanie, nasadenie a komunikáciu s klientmi.", "I design and build websites and full-stack applications using TypeScript, React and Next.js. I work with Fastify backends, PostgreSQL and Prisma, and integrate payment and email services. I built SecretMenu, a QR platform with digital menus and table orders. For ShopifyFakturacia, I developed a Shopify–KROS integration that processes webhooks and automates invoice creation. I also handle testing, deployment and client communication."),
-    stack: ["TypeScript", "React", "Next.js", "Fastify", "PostgreSQL", "Prisma", "API", "Webhooks"] },
-  { id: "slates", company: "Slates App", role: "Full-stack developer", period: text("02/2026 — 10/2026", "Feb 2026 — Oct 2026"), active: false,
-    summary: text("Vývoj, testovanie a údržba produkčnej platformy.", "Building, testing and maintaining a production platform."),
-    detail: text("Vyvíjal som nové funkcie a redizajnoval rozhranie produkčnej webovej platformy — od databázy a API až po frontend. Riešil som chyby a bezpečnostné problémy nahlásené používateľmi a QA a udržiaval kvalitu kódu pomocou unit a end-to-end testov, code review a automatizovaných CI kontrol.", "I developed features and redesigned a production web platform from the database and API to the frontend. I fixed bugs and security issues reported by users and QA, and maintained code quality with unit and end-to-end tests, code review and automated CI checks."),
+// Source: Matej's CV + LinkedIn (keep all three in sync). Dates refer to employment.
+export type Experience = {
+  id: string; company: string; role: string; period: LocalText; active: boolean;
+  summary: LocalText; bullets: LocalText[]; stack: string[];
+};
+
+export const experiences: Experience[] = [
+  { id: "slates", company: "Slates App", role: "Full-stack developer", period: text("02/2026 — 12/2026", "Feb 2026 — Dec 2026"), active: false,
+    summary: text("Produkčná castingová platforma pre talentové agentúry — TypeScript monorepo (Next.js, NestJS, PostgreSQL).", "Production casting platform for talent agencies — TypeScript monorepo (Next.js, NestJS, PostgreSQL)."),
+    bullets: [
+      text("Dodal som 65+ funkcií a opráv pre produktový tím a QA testerov — od požiadaviek cez code review a CI kontroly až po postupné nasadenie.", "Shipped 65+ features and fixes requested by the product team and QA testers, taking each from requirements through code review, CI checks and staged deployment."),
+      text("Opravil som bezpečnostné a privacy chyby: zastavil som únik interných cenových poznámok agentúry do e-mailov pre talenty a zabezpečil, aby používatelia bez oprávnení videli z priezviska len iniciálu. Každú opravu kryjú regresné testy.", "Fixed security and privacy defects: stopped an agency's internal pricing note from leaking into emails to talent, and made sure users without access rights see only the initial of a surname; each fix covered by regression tests."),
+      text("Každú zmenu som pokryl automatizovanými testami: unit testy vo Vitest, API integračné testy nad PostgreSQL a end-to-end testy v Playwright.", "Covered every change with automated tests: Vitest unit tests, API integration tests against PostgreSQL and Playwright end-to-end tests."),
+      text("Vyvíjal som funkcie pracujúce s veľkým objemom dát: lokalizované PDF/PowerPoint exporty vybraných kandidátov, dávkové pridávanie až 2 000 profilov do kolekcie a filtre konzistentné naprieč zobrazeniami.", "Built data-heavy features: localized PDF/PowerPoint exports of shortlisted candidates, batch processing for adding up to 2,000 profiles to a collection, and filters that stay consistent across views."),
+      text("Redizajnoval som hlavné obrazovky (karty talentov, databázové tabuľky, bočné panely) so zdieľaným design systémom, responzívne na mobile a otestované naprieč prehliadačmi.", "Redesigned core screens (talent cards, database grids, side panels) using a shared design system, responsive on mobile and tested across browsers."),
+    ],
     stack: ["TypeScript", "Next.js", "NestJS", "PostgreSQL", "Drizzle", "Vitest", "Playwright", "Docker"] },
-  { id: "hanya", company: "Hanya CO.", role: "Frontend developer / IT Helpdesk", period: text("03/2025 — 05/2026", "Mar 2025 — May 2026"), active: false,
-    summary: text("React, reporting a podpora používateľov.", "React, reporting and user support."),
-    detail: text("Vyvíjal som a udržiaval React komponenty pre internú firemnú aplikáciu. Automatizoval som prevádzkové reporty pomocou SQL a Power BI, čím som nahradil manuálne exporty z Excelu. Riešil som aj používateľské požiadavky a pomáhal odhaľovať opakujúce sa problémy.", "I developed and maintained React components for an internal business application. I automated operational reporting with SQL and Power BI, replacing manual Excel exports. I also resolved user requests and helped identify recurring issues."),
+  { id: "freelance", company: "Freelance", role: "Freelance developer", period: text("2023 — súčasnosť", "2023 — present"), active: true,
+    summary: text("Webové aplikácie a API integrácie pre klientov, od zadania po nasadenie.", "Web applications and API integrations for clients, delivered end to end."),
+    bullets: [
+      text("Dodal som 25+ klientskych projektov: zbieral požiadavky, potom navrhol, otestoval a nasadil webové aplikácie a API integrácie.", "Delivered 25+ client projects: gathered requirements, then built, tested and deployed web applications and API integrations."),
+      text("Vytvoril som prepojenie Shopify s fakturačným softvérom KROS, ktoré automaticky vytvára faktúry z objednávok.", "Built a Shopify integration with KROS invoicing software that creates invoices from orders automatically."),
+      text("Vyvinul som AI/LLM integráciu (Model Context Protocol server) pre PeakPlan v TypeScripte a Supabase, s autorizáciou a rate limitingom.", "Developed an AI/LLM tool integration (Model Context Protocol server) for PeakPlan in TypeScript and Supabase, with authorization and rate limiting."),
+      text("Navrhol a implementoval som CI/CD pipeline na automatizáciu testov, buildov a nasadení.", "Designed and implemented CI/CD pipelines to automate testing, builds and deployments."),
+    ],
+    stack: ["TypeScript", "React", "Next.js", "Node.js", "PostgreSQL", "Supabase", "MCP", "CI/CD"] },
+  { id: "hanya", company: "Hanya CO.", role: "IT Support Specialist / Frontend Developer", period: text("03/2025 — 05/2026", "Mar 2025 — May 2026"), active: false,
+    summary: text("Interná React aplikácia, reporting a podpora používateľov.", "Internal React application, reporting and user support."),
+    bullets: [
+      text("Vyvíjal a udržiaval som React komponenty internej aplikácie, pripravoval reporty v SQL a Power BI a riešil požiadavky používateľov.", "Developed and maintained React components for an internal application; prepared SQL and Power BI reports and resolved user issues."),
+    ],
     stack: ["React", "SQL", "Power BI", "IT support"] },
-  { id: "arval", company: "Arval Competence Center", role: "IT support", period: text("letá 2023 a 2024", "Summers 2023 & 2024"), active: false,
-    summary: text("Prvá línia podpory pre používateľov a zariadenia.", "First-line support for users and devices."),
-    detail: text("Poskytoval som prvú líniu podpory pri problémoch s hardvérom, softvérom, používateľskými prístupmi a sieťou. Konfiguroval som zariadenia zamestnancov a pomáhal so základnou správou siete.", "I provided first-line support for hardware, software, user-access and network issues. I configured employee devices and supported basic network administration."),
+  { id: "arval", company: "Arval Competence Center", role: "IT Support Specialist", period: text("letá 2023 a 2024", "Summers 2023 & 2024"), active: false,
+    summary: text("Prvá línia podpory v bankovej skupine BNP Paribas.", "First-line support in the BNP Paribas banking group."),
+    bullets: [
+      text("Poskytoval som prvú líniu podpory pri problémoch s hardvérom, softvérom, prístupmi a pripojením v bankovom prostredí; nastavoval som zariadenia zamestnancov.", "Provided first-line support for hardware, software, user access and connectivity in a banking environment; set up employee devices."),
+    ],
     stack: ["Hardware", "Software", "Access management", "Networking"] },
 ];
 

@@ -5,7 +5,7 @@ import { useTranslate } from "@/lib/i18n";
 
 const socials = [
   
-  { icon: Linkedin, href: "https://www.linkedin.com/in/matej-%C5%A1ujansk%C3%BD-542915264/?locale=en" },
+  { icon: Linkedin, href: "https://www.linkedin.com/in/matejsujansky/" },
   { icon: Github, href: "https://github.com/sujko123" },
   { icon: Mail, href: "mailto:matejsujansky@gmail.com" },
 ];
@@ -34,7 +34,7 @@ const ProfileCard = () => {
         >
           <div className="absolute inset-0 bg-primary/30 mix-blend-multiply rounded-xl" />
           <div className="absolute -inset-1 bg-gradient-to-br from-primary/50 to-secondary/50 rounded-xl blur-lg opacity-0 group-hover:opacity-100 transition-opacity" />
-          <img src={profileImg} alt="Profile" className="w-full h-full object-cover rounded-xl" />
+          <img src={profileImg} alt="Matej Šujanský" className="w-full h-full object-cover rounded-xl" />
         </motion.div>
 
         <motion.h3 className="mb-1 text-center font-heading text-xl font-bold text-foreground">

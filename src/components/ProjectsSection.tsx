@@ -15,16 +15,16 @@ import { Reveal, SectionHeading, WindowBar } from "./DeveloperSections";
 import { useCopy } from "@/hooks/use-portfolio-copy";
 
 const projects: Project[] = [
-  { id: "student-lifestyle", title: "Student Lifestyle Dashboard", url: "https://github.com/sujko123/python_project", description: text("Dátová analýza vzťahov medzi životným štýlom študentov a študijnými výsledkami s interaktívnym dashboardom.", "A data analysis of relationships between student lifestyle and academic performance, presented in an interactive dashboard."), stack: ["Python", "Pandas", "Streamlit", "Matplotlib", "Seaborn"], status: "live", category: "data" },
   { id: "peakplan", title: "PeakPlan — MCP server", image: peakplan, url: "https://www.peakplan.co/", description: text("MCP integrácia pre platformu trénerov, ktorá prepája AI nástroje s údajmi o športovcoch a tréningoch.", "An MCP integration connecting AI tools to athlete and training data for a coaching platform."), stack: ["TypeScript", "Next.js", "MCP", "Supabase", "OAuth", "Vitest"], status: "preview", category: "ai" },
   { id: "secret-menu", title: "SecretMenu", image: secretMenu, description: text("QR platforma pre reštaurácie s digitálnym menu, objednávkami pri stole, gamifikovanými zľavami a následnými kupónmi.", "A QR-based restaurant platform with digital menus, table orders, gamified discounts and follow-up coupons."), stack: ["Next.js", "TypeScript", "Fastify", "PostgreSQL", "Prisma", "Resend", "Render", "UI/UX"], status: "live", category: "platform" },
-  { id: "emocja", title: "Emocja.sk", image: kajaWeb, url: "https://emocja.sk/", description: text("Webová stránka s platobnou bránou a Resend integráciou", "The Emocja.sk website with a payment gateway and Resend integration."), stack: [], status: "live", category: "platform" },
+  { id: "emocja", title: "Emocja.sk", image: kajaWeb, url: "https://emocja.sk/", description: text("Web s online platbami a automatickými e-mailami.", "A website with online payments and automated emails."), stack: [], status: "live", category: "platform" },
   { id: "shopify-fakturacia", title: "ShopifyFakturacia.sk", image: shopifyFakturacia, url: "https://shopifyfakturacia.sk/", description: text("Automatické API prepojenie Shopify a KROS Fakturácie, ktoré z objednávky vytvorí a odošle faktúru bez ručného prepisovania.", "An automated API integration between Shopify and KROS Fakturácia that creates and sends invoices from orders without manual data entry."), stack: ["TypeScript", "Fastify", "PostgreSQL", "Prisma", "Shopify API", "KROS API", "Vitest"], status: "live", category: "platform" },
   { id: "sao", title: "SAO Optika", image: sao, url: "https://www.saooptika.sk/", description: text("Webová prezentácia očnej optiky.", "A website for an optical store."), stack: [], status: "live", category: "personal" },
   { id: "mimoza", title: "Mimóza Gelato", image: mimosa, url: "https://www.mimoza.sk/", description: text("Web pre bratislavskú kaviareň a gelato.", "A website for a Bratislava café and gelato shop."), stack: [], status: "live", category: "personal" },
   { id: "mf", title: "Marek Franc", image: marekFranc, url: "https://www.marekfranc.cz/", description: text("Osobná webová prezentácia.", "A personal website."), stack: [], status: "live", category: "personal" },
-  { id: "betr-studio", title: "BETR Studio", image: betrStudio, url: "https://www.betrstudio.cz/", description: text("Personálny web kreatívneho štúdia.", "A personal website for a creative studio."), stack: [], status: "live", category: "personal" },
+  { id: "betr-studio", title: "BETR Studio", image: betrStudio, url: "https://www.betrstudio.cz/", description: text("Prezentačný web kreatívneho štúdia.", "A website for a creative studio."), stack: [], status: "live", category: "personal" },
   ...upcomingProjects,
+  { id: "student-lifestyle", title: "Student Lifestyle Dashboard", url: "https://github.com/sujko123/python_project", description: text("Dátová analýza vzťahov medzi životným štýlom študentov a študijnými výsledkami s interaktívnym dashboardom.", "A data analysis of relationships between student lifestyle and academic performance, presented in an interactive dashboard."), stack: ["Python", "Pandas", "Streamlit", "Matplotlib", "Seaborn"], status: "live", category: "data" },
 ];
 
 export default function ProjectsSection() {
@@ -33,14 +33,14 @@ export default function ProjectsSection() {
   const [filter, setFilter] = useState<"all" | Project["category"]>("all");
   const [selected, setSelected] = useState<Project | null>(null);
   const filtered = projects.filter(project => filter === "all" || project.category === filter).sort((a, b) => {
-    const priority = ["shopify-fakturacia", "peakplan", "student-lifestyle", "secret-menu"];
+    const priority = ["shopify-fakturacia", "peakplan", "secret-menu"];
     const rank = (id: string) => { const index = priority.indexOf(id); return index < 0 ? priority.length : index; };
     return rank(a.id) - rank(b.id);
   });
   return <section id="projects" className="dev-section">
     <SectionHeading label="projects" title={c("Moje", "My")} accent={c("projekty.", "projects.")} />
     <div className="projects-toolbar"><div className="project-filters">{[
-      ["all", c("Všetky", "All")], ["platform", c("Systémy", "Systems")], ["ai", c("AI integrácie", "AI integrations")], ["data", c("Dátové projekty", "Data projects")], ["personal", c("Personálne weby", "Personal websites")],
+      ["all", c("Všetky", "All")], ["platform", c("Systémy", "Systems")], ["ai", c("AI integrácie", "AI integrations")], ["data", c("Dátové projekty", "Data projects")], ["personal", c("Prezentačné weby", "Business websites")],
     ].map(([id, label]) => <button key={id} className={filter === id ? "selected" : ""} aria-pressed={filter === id} onClick={() => setFilter(id)}>{label}<span>{id === "all" ? projects.length : projects.filter(p => p.category === id).length}</span></button>)}</div><FolderGit2 size={19} className="text-muted-foreground hidden sm:block" /></div>
     <div className="project-grid">{filtered.map(project => <Reveal key={project.id}>
       <button type="button" className={"project-card " + (project.status === "placeholder" ? "project-placeholder" : "")} onClick={() => setSelected(project)}>
@@ -49,7 +49,7 @@ export default function ProjectsSection() {
         <div className="project-info"><div className="project-status"><span className={project.status !== "placeholder" ? "live-dot" : "pending-dot"} />{project.status !== "placeholder" ? (project.id === "student-lifestyle" ? "DATA ANALYSIS" : project.status === "preview" ? "PREVIEW" : "PRODUCTION") : "COMING SOON"}<span className="ml-auto">{String(projects.indexOf(project) + 1).padStart(2, "0")}</span></div><h3>{project.title}<ArrowUpRight size={20} /></h3><p>{project.description[language]}</p></div>
       </button>
     </Reveal>)}</div>
-    <p className="project-note"><GitNote /> {c("a ďaľšie!", "and more!")}</p>
+    <p className="project-note"><GitNote /> {c("a ďalšie!", "and more!")}</p>
     <Dialog open={selected !== null} onOpenChange={open => { if (!open) setSelected(null); }}>
       <DialogContent className="project-dialog max-h-[90dvh] overflow-y-auto sm:max-w-2xl">
         {selected && <><DialogHeader><span className="small-mono text-primary">{selected.status !== "placeholder" ? (selected.id === "student-lifestyle" ? "recent-work / data analysis" : selected.status === "preview" ? "recent-work / preview" : "recent-project / production") : "next-project / reserved"}</span><DialogTitle className="font-heading text-3xl pt-2">{selected.title}</DialogTitle><DialogDescription className="sr-only">{selected.description[language]}</DialogDescription></DialogHeader>{selected?.id === "shopify-fakturacia" && <p className="text-sm leading-7 text-muted-foreground">{c("Navrhol som službu, ktorá spracúva webhooky objednávok, komunikuje s KROS API a posiela faktúry e-mailom. PostgreSQL pomáha zabrániť duplicitnému spracovaniu; systém podporuje opakovanie pri dočasných chybách a pri vybraných zlyhaniach vyžaduje manuálnu kontrolu. Projekt obsahuje automatizované testy a scenáre pre opakované či súbežné webhooky.", "I designed a service that processes order webhooks, communicates with the KROS API and sends invoices by email. PostgreSQL helps prevent duplicate processing; the system supports retries for transient errors and flags selected failures for manual review. The project includes automated tests and scenarios for repeated and concurrent webhooks.")}</p>}

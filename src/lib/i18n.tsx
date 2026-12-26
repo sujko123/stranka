@@ -231,11 +231,29 @@ type TranslateContextValue = {
   t: (key: TranslationKey) => string;
 };
 
+// English by default (recruiters, shared links); ?lang=sk|en overrides,
+// and visitors whose browser prefers Slovak get Slovak.
+function detectLanguage(): Language {
+  if (typeof window === "undefined") return "en";
+  const param = new URLSearchParams(window.location.search).get("lang");
+  if (param === "sk" || param === "en") return param;
+  const preferred = navigator.languages?.length ? navigator.languages : [navigator.language];
+  return preferred.some((lang) => lang?.toLowerCase().startsWith("sk")) ? "sk" : "en";
+}
+
 const TranslateContext = createContext<TranslateContextValue | null>(null);
 
 export const TranslateProvider = ({ children }: { children: ReactNode }) => {
-  const [language, setLanguage] = useState<Language>("sk");
-  useEffect(() => { document.documentElement.lang = language; }, [language]);
+  const [language, setLanguage] = useState<Language>(detectLanguage);
+  useEffect(() => {
+    document.documentElement.lang = language;
+    // Keep the choice in the URL so a shared link opens in the same language.
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("lang") !== language) {
+      url.searchParams.set("lang", language);
+      window.history.replaceState(window.history.state, "", url);
+    }
+  }, [language]);
 
   const value = useMemo<TranslateContextValue>(
     () => ({

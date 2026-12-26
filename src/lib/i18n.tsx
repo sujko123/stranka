@@ -245,20 +245,20 @@ const TranslateContext = createContext<TranslateContextValue | null>(null);
 
 export const TranslateProvider = ({ children }: { children: ReactNode }) => {
   const [language, setLanguage] = useState<Language>(detectLanguage);
-  useEffect(() => {
-    document.documentElement.lang = language;
-    // Keep the choice in the URL so a shared link opens in the same language.
-    const url = new URL(window.location.href);
-    if (url.searchParams.get("lang") !== language) {
-      url.searchParams.set("lang", language);
-      window.history.replaceState(window.history.state, "", url);
-    }
-  }, [language]);
+  useEffect(() => { document.documentElement.lang = language; }, [language]);
 
   const value = useMemo<TranslateContextValue>(
     () => ({
       language,
-      toggleLanguage: () => setLanguage((current) => (current === "sk" ? "en" : "sk")),
+      toggleLanguage: () => {
+        const next: Language = language === "sk" ? "en" : "sk";
+        // Only an explicit switch goes into the URL, so a shared link keeps that language;
+        // a plain visit leaves the address untouched.
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", next);
+        window.history.replaceState(window.history.state, "", url);
+        setLanguage(next);
+      },
       t: (key) => translations[language][key],
     }),
     [language],
